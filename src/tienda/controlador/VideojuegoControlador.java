@@ -12,6 +12,8 @@ import tienda.config.Constantes;
 import tienda.dto.CategoriaDto;
 import tienda.mapper.Mapper;
 import tienda.modelo.Videojuego;
+import tienda.servicio.ImagenesLocales;
+import tienda.servicio.RecomendacionServicio;
 import tienda.servicio.VideojuegoServicio;
 import tienda.util.ErrorHttp;
 import tienda.util.Http;
@@ -26,10 +28,12 @@ import tienda.util.Json;
  *   PUT    /api/videojuegos/{id}                      (solo ADMIN)  actualizar
  *   DELETE /api/videojuegos/{id}                      (solo ADMIN)  eliminar
  *   POST   /api/videojuegos/{id}/imagen               (solo ADMIN)  subir imagen
+ *   GET    /api/videojuegos/{id}/recomendaciones      (público)     juegos sugeridos (grafo)
  */
 public class VideojuegoControlador extends ControladorBase {
 
     private final VideojuegoServicio servicio = new VideojuegoServicio();
+    private final RecomendacionServicio recomendaciones = new RecomendacionServicio();
     private final File carpetaUploads;
 
     public VideojuegoControlador(File carpetaUploads) {
@@ -67,6 +71,13 @@ public class VideojuegoControlador extends ControladorBase {
 
         int id = Http.entero(partes[0], "id");
 
+        if (partes.length == 2 && partes[1].equals("recomendaciones")) {
+            exigirMetodo(x, "GET");
+            java.util.List<Videojuego> sugeridos = recomendaciones.recomendar(id);
+            ImagenesLocales.completar(sugeridos);
+            Http.json(x, 200, Json.lista(Mapper.lista(sugeridos, v -> Mapper.aDto(v))));
+            return;
+        }
         if (partes.length == 2 && partes[1].equals("imagen")) {
             exigirMetodo(x, "POST");
             Http.exigirRol(x, Constantes.ROL_ADMIN);
@@ -78,7 +89,9 @@ public class VideojuegoControlador extends ControladorBase {
         }
 
         if (metodo.equals("GET")) {
-            Http.json(x, 200, Mapper.aDto(servicio.obtener(id)).aJson());
+            Videojuego uno = servicio.obtener(id);
+            ImagenesLocales.completar(java.util.List.of(uno));
+            Http.json(x, 200, Mapper.aDto(uno).aJson());
         } else if (metodo.equals("PUT")) {
             Http.exigirRol(x, Constantes.ROL_ADMIN);
             Videojuego actualizado = servicio.actualizar(id, Http.formulario(x));
@@ -96,7 +109,8 @@ public class VideojuegoControlador extends ControladorBase {
 
     private void listar(HttpExchange x) throws Exception {
         Map<String, String> filtros = Http.consulta(x);
-        java.util.List<Videojuego> lista = servicio.buscar(filtros.get("q"), filtros.get("categoria"));
+        java.util.List<Videojuego> lista = servicio.buscar(filtros.get("q"), filtros.get("categoria"), filtros.get("plataforma"));
+        ImagenesLocales.completar(lista);
         Http.json(x, 200, Json.lista(Mapper.lista(lista, v -> Mapper.aDto(v))));
     }
 
