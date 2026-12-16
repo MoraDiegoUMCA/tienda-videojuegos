@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión</title><link rel="stylesheet" href="css/styles.css"></head>
+<body>
+<header><h1><a href="index.html">GameStore</a></h1><nav id="nav"></nav></header>
+<main>
+  <div id="mensaje" class="mensaje"></div>
+  <div class="dos-col">
+    <section class="panel">
+      <h2>Iniciar sesión</h2>
+      <form id="form-login" class="campos">
+        <label class="ancho">Correo<input type="email" name="correo" required maxlength="120"></label>
+        <label class="ancho">Contraseña<input type="password" name="clave" required maxlength="100"></label>
+        <button class="btn ancho" type="submit">Entrar</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Crear cuenta</h2>
+      <form id="form-registro" class="campos">
+        <label class="ancho">Nombre<input type="text" name="nombre" required minlength="2" maxlength="80"></label>
+        <label class="ancho">Correo<input type="email" name="correo" required maxlength="120"></label>
+        <label class="ancho">Contraseña (mínimo 6)<input type="password" name="clave" required minlength="6" maxlength="100"></label>
+        <button class="btn verde ancho" type="submit">Registrarme</button>
+      </form>
+    </section>
+  </div>
+</main>
+<script src="js/comun.js"></script>
+<script src="js/login.js"></script>
+</body></html>
