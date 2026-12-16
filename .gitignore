@@ -3,3 +3,4 @@ out/
 uploads/*
 !uploads/.gitkeep
 *.class
+lib/*.jar
