@@ -126,3 +126,5 @@ form.campos .ancho { grid-column: 1 / -1; }
 .rec:hover { border-color: #BED3CC; }
 .rec strong { font-size: .92rem; }
 @media (max-width: 480px) { .rec-lista { grid-template-columns: 1fr; } }
+/* En la ficha del juego la descripción se muestra completa */
+.modal-cuerpo .desc { display: block; -webkit-line-clamp: unset; overflow: visible; font-size: .9rem; line-height: 1.45; }
