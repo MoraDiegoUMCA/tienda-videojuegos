@@ -4,6 +4,8 @@ const campos = {
   precio: document.getElementById("precio"),
   stock: document.getElementById("stock"),
   categoria: document.getElementById("categoria"),
+  plataforma: document.getElementById("plataforma"),
+  valoracion: document.getElementById("valoracion"),
   descripcion: document.getElementById("descripcion"),
   imagen: document.getElementById("imagen")
 };
@@ -27,6 +29,8 @@ async function cargarTabla() {
       campos.precio.value = v.precio;
       campos.stock.value = v.stock;
       campos.categoria.value = v.idCategoria;
+      campos.plataforma.value = v.plataforma;
+      campos.valoracion.value = v.valoracion;
       campos.descripcion.value = v.descripcion;
       document.getElementById("titulo-form").textContent = "Editando: " + v.nombre;
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -46,7 +50,7 @@ async function cargarTabla() {
     acciones.append(editar, " ", borrar);
     let imagen = "—";
     if (v.imagen) imagen = "Sí";
-    fila.append(el("td", v.id), el("td", v.nombre), el("td", v.categoria), el("td", colones(v.precio)),
+    fila.append(el("td", v.id), el("td", v.nombre), el("td", v.categoria), el("td", v.plataforma), el("td", v.valoracion), el("td", colones(v.precio)),
       el("td", v.stock), el("td", imagen), acciones);
     filas.append(fila);
   }
@@ -56,7 +60,8 @@ document.getElementById("form").addEventListener("submit", async evento => {
   evento.preventDefault();
   const datos = {
     nombre: campos.nombre.value, precio: campos.precio.value, stock: campos.stock.value,
-    idCategoria: campos.categoria.value, descripcion: campos.descripcion.value
+    idCategoria: campos.categoria.value, plataforma: campos.plataforma.value,
+    valoracion: campos.valoracion.value, descripcion: campos.descripcion.value
   };
   try {
     let guardado;

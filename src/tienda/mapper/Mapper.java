@@ -26,7 +26,8 @@ public final class Mapper {
 
     public static VideojuegoDto aDto(Videojuego v) {
         return new VideojuegoDto(v.getId(), v.getNombre(), v.getDescripcion(), v.getPrecio(),
-                v.getStock(), v.getImagen(), v.getIdCategoria(), v.getNombreCategoria());
+                v.getStock(), v.getImagen(), v.getIdCategoria(), v.getNombreCategoria(),
+                v.getPlataforma(), v.getValoracion());
     }
 
     public static CategoriaDto aDto(Categoria c) {

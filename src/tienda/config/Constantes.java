@@ -22,4 +22,7 @@ public final class Constantes {
     public static final int MAX_PRODUCTOS_POR_PEDIDO = 50;
 
     public static final int PBKDF2_ITERACIONES = 100_000;
+
+    public static final String[] PLATAFORMAS = {"PS5", "Nintendo Switch", "Xbox Series X/S", "PC"};
+    public static final int CANTIDAD_RECOMENDACIONES = 2;
 }

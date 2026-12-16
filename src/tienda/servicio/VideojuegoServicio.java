@@ -6,6 +6,7 @@ import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 import java.util.Map;
 
+import tienda.config.Constantes;
 import tienda.modelo.Categoria;
 import tienda.modelo.Videojuego;
 import tienda.repositorio.CategoriaRepositorio;
@@ -20,7 +21,7 @@ public class VideojuegoServicio {
     private final VideojuegoRepositorio repositorio = new VideojuegoRepositorio();
     private final CategoriaRepositorio categorias = new CategoriaRepositorio();
 
-    public List<Videojuego> buscar(String texto, String categoria) throws SQLException {
+    public List<Videojuego> buscar(String texto, String categoria, String plataforma) throws SQLException {
         int idCategoria = 0;
         if (categoria != null && !categoria.isBlank()) {
             try {
@@ -29,7 +30,7 @@ public class VideojuegoServicio {
                 throw ErrorHttp.validacion("La categoría no es válida");
             }
         }
-        return repositorio.buscar(texto, idCategoria);
+        return repositorio.buscar(texto, idCategoria, plataforma);
     }
 
     public List<Categoria> listarCategorias() throws SQLException {
@@ -108,7 +109,28 @@ public class VideojuegoServicio {
         if (!categorias.existe(idCategoria)) {
             throw ErrorHttp.validacion("La categoría no existe");
         }
-        return new Videojuego(id, nombre, descripcion, precio, stock, null, idCategoria, null);
+
+        String plataforma = texto(campos, "plataforma");
+        boolean plataformaValida = false;
+        for (String p : Constantes.PLATAFORMAS) {
+            if (p.equals(plataforma)) {
+                plataformaValida = true;
+            }
+        }
+        if (!plataformaValida) {
+            throw ErrorHttp.validacion("La plataforma no es válida");
+        }
+
+        BigDecimal valoracion;
+        try {
+            valoracion = new BigDecimal(texto(campos, "valoracion"));
+        } catch (NumberFormatException e) {
+            throw ErrorHttp.validacion("La valoración debe ser un número");
+        }
+        if (valoracion.signum() < 0 || valoracion.compareTo(new BigDecimal("5")) > 0) {
+            throw ErrorHttp.validacion("La valoración debe estar entre 0 y 5");
+        }
+        return new Videojuego(id, nombre, descripcion, precio, stock, null, idCategoria, null, plataforma, valoracion);
     }
 
     private String texto(Map<String, String> campos, String clave) {

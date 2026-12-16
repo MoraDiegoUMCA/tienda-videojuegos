@@ -18,9 +18,12 @@ public class VideojuegoDto implements ConJson {
     private final String imagen;
     private final int idCategoria;
     private final String categoria;
+    private final String plataforma;
+    private final BigDecimal valoracion;
 
     public VideojuegoDto(int id, String nombre, String descripcion, BigDecimal precio, int stock,
-                         String imagen, int idCategoria, String categoria) {
+                         String imagen, int idCategoria, String categoria,
+                         String plataforma, BigDecimal valoracion) {
         this.id = id;
         this.nombre = nombre;
         this.descripcion = descripcion;
@@ -29,11 +32,14 @@ public class VideojuegoDto implements ConJson {
         this.imagen = imagen;
         this.idCategoria = idCategoria;
         this.categoria = categoria;
+        this.plataforma = plataforma;
+        this.valoracion = valoracion;
     }
 
     @Override
     public String aJson() {
         return Json.objeto("id", id, "nombre", nombre, "descripcion", descripcion, "precio", precio,
-                "stock", stock, "imagen", imagen, "idCategoria", idCategoria, "categoria", categoria);
+                "stock", stock, "imagen", imagen, "idCategoria", idCategoria, "categoria", categoria,
+                "plataforma", plataforma, "valoracion", valoracion);
     }
 }

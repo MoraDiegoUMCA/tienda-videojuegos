@@ -15,9 +15,12 @@ public class Videojuego {
     private String imagen;
     private final int idCategoria;
     private final String nombreCategoria;
+    private final String plataforma;
+    private final BigDecimal valoracion;
 
     public Videojuego(int id, String nombre, String descripcion, BigDecimal precio, int stock,
-                      String imagen, int idCategoria, String nombreCategoria) {
+                      String imagen, int idCategoria, String nombreCategoria,
+                      String plataforma, BigDecimal valoracion) {
         this.id = id;
         this.nombre = nombre;
         this.descripcion = descripcion;
@@ -26,6 +29,8 @@ public class Videojuego {
         this.imagen = imagen;
         this.idCategoria = idCategoria;
         this.nombreCategoria = nombreCategoria;
+        this.plataforma = plataforma;
+        this.valoracion = valoracion;
     }
 
     public int getId() {
@@ -66,5 +71,13 @@ public class Videojuego {
 
     public String getNombreCategoria() {
         return nombreCategoria;
+    }
+
+    public String getPlataforma() {
+        return plataforma;
+    }
+
+    public BigDecimal getValoracion() {
+        return valoracion;
     }
 }

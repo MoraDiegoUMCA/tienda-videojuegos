@@ -15,7 +15,9 @@
       <label>Precio (₡)<input type="number" id="precio" required min="1" step="0.01"></label>
       <label>Stock<input type="number" id="stock" required min="0" max="100000"></label>
       <label>Categoría<select id="categoria" required></select></label>
-      <label class="ancho">Descripción<textarea id="descripcion" rows="2" maxlength="500"></textarea></label>
+      <label>Plataforma<select id="plataforma" required><option>PS5</option><option>Nintendo Switch</option><option>Xbox Series X/S</option><option>PC</option></select></label>
+      <label>Valoración (0 a 5)<input type="number" id="valoracion" required min="0" max="5" step="0.1"></label>
+      <label class="ancho">Descripción<textarea id="descripcion" rows="1" maxlength="500"></textarea></label>
       <label class="ancho">Imagen (PNG o JPG, máx. 2 MB)<input type="file" id="imagen" accept="image/png,image/jpeg"></label>
       <div class="ancho">
         <button class="btn verde" type="submit" id="guardar">Guardar</button>
@@ -26,10 +28,10 @@
 
   <section>
     <h3>Videojuegos</h3>
-    <div class="tabla-scroll"><table><thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Imagen</th><th>Acciones</th></tr></thead><tbody id="filas"></tbody></table></div>
+    <div class="tabla-scroll"><table><thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Plataforma</th><th>★</th><th>Precio</th><th>Stock</th><th>Imagen</th><th>Acciones</th></tr></thead><tbody id="filas"></tbody></table></div>
   </section>
 
-  <section style="margin-top:24px">
+  <section style="margin-top:14px">
     <h3>Pedidos de todos los clientes</h3>
     <a class="btn verde" id="excel" href="/api/admin/excel" style="margin-bottom:12px">Descargar reporte Excel (.xlsx)</a>
     <div id="pedidos"></div>

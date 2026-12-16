@@ -19,9 +19,9 @@ public class VideojuegoRepositorio {
 
     private static final String SELECT_BASE =
             "SELECT v.id, v.nombre, v.descripcion, v.precio, v.stock, v.imagen, v.id_categoria, "
-            + "c.nombre AS categoria FROM videojuegos v JOIN categorias c ON c.id = v.id_categoria ";
+            + "v.plataforma, v.valoracion, c.nombre AS categoria FROM videojuegos v JOIN categorias c ON c.id = v.id_categoria ";
 
-    public List<Videojuego> buscar(String texto, int idCategoria) throws SQLException {
+    public List<Videojuego> buscar(String texto, int idCategoria, String plataforma) throws SQLException {
         StringBuilder sql = new StringBuilder(SELECT_BASE);
         sql.append("WHERE 1 = 1 ");
         boolean hayTexto = texto != null && !texto.isBlank();
@@ -30,6 +30,10 @@ public class VideojuegoRepositorio {
         }
         if (idCategoria > 0) {
             sql.append("AND v.id_categoria = ? ");
+        }
+        boolean hayPlataforma = plataforma != null && !plataforma.isBlank();
+        if (hayPlataforma) {
+            sql.append("AND v.plataforma = ? ");
         }
         sql.append("ORDER BY v.nombre");
 
@@ -42,7 +46,10 @@ public class VideojuegoRepositorio {
                 ps.setString(posicion++, patron);
             }
             if (idCategoria > 0) {
-                ps.setInt(posicion, idCategoria);
+                ps.setInt(posicion++, idCategoria);
+            }
+            if (hayPlataforma) {
+                ps.setString(posicion, plataforma.trim());
             }
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -67,7 +74,7 @@ public class VideojuegoRepositorio {
     }
 
     public int insertar(Videojuego v) throws SQLException {
-        String sql = "INSERT INTO videojuegos (nombre, descripcion, precio, stock, id_categoria) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO videojuegos (nombre, descripcion, precio, stock, id_categoria, plataforma, valoracion) VALUES (?, ?, ?, ?, ?, ?, ?)";
         try (Connection c = Conexion.obtener();
              PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, v.getNombre());
@@ -75,6 +82,8 @@ public class VideojuegoRepositorio {
             ps.setBigDecimal(3, v.getPrecio());
             ps.setInt(4, v.getStock());
             ps.setInt(5, v.getIdCategoria());
+            ps.setString(6, v.getPlataforma());
+            ps.setBigDecimal(7, v.getValoracion());
             ps.executeUpdate();
             try (ResultSet claves = ps.getGeneratedKeys()) {
                 claves.next();
@@ -84,14 +93,16 @@ public class VideojuegoRepositorio {
     }
 
     public boolean actualizar(Videojuego v) throws SQLException {
-        String sql = "UPDATE videojuegos SET nombre = ?, descripcion = ?, precio = ?, stock = ?, id_categoria = ? WHERE id = ?";
+        String sql = "UPDATE videojuegos SET nombre = ?, descripcion = ?, precio = ?, stock = ?, id_categoria = ?, plataforma = ?, valoracion = ? WHERE id = ?";
         try (Connection c = Conexion.obtener(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, v.getNombre());
             ps.setString(2, v.getDescripcion());
             ps.setBigDecimal(3, v.getPrecio());
             ps.setInt(4, v.getStock());
             ps.setInt(5, v.getIdCategoria());
-            ps.setInt(6, v.getId());
+            ps.setString(6, v.getPlataforma());
+            ps.setBigDecimal(7, v.getValoracion());
+            ps.setInt(8, v.getId());
             return ps.executeUpdate() > 0;
         }
     }
@@ -116,6 +127,7 @@ public class VideojuegoRepositorio {
     private Videojuego leer(ResultSet rs) throws SQLException {
         return new Videojuego(rs.getInt("id"), rs.getString("nombre"), rs.getString("descripcion"),
                 rs.getBigDecimal("precio"), rs.getInt("stock"), rs.getString("imagen"),
-                rs.getInt("id_categoria"), rs.getString("categoria"));
+                rs.getInt("id_categoria"), rs.getString("categoria"),
+                rs.getString("plataforma"), rs.getBigDecimal("valoracion"));
     }
 }

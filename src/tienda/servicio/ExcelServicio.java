@@ -42,18 +42,20 @@ public class ExcelServicio {
     }
 
     private void hojaInventario(Sheet hoja, CellStyle estilo) throws SQLException {
-        encabezado(hoja, estilo, "ID", "Videojuego", "Categoría", "Precio", "Stock");
-        List<Videojuego> lista = videojuegos.buscar(null, 0);
+        encabezado(hoja, estilo, "ID", "Videojuego", "Categoría", "Plataforma", "Valoración", "Precio", "Stock");
+        List<Videojuego> lista = videojuegos.buscar(null, 0, null);
         int fila = 1;
         for (Videojuego v : lista) {
             Row r = hoja.createRow(fila++);
             r.createCell(0).setCellValue(v.getId());
             r.createCell(1).setCellValue(v.getNombre());
             r.createCell(2).setCellValue(v.getNombreCategoria());
-            r.createCell(3).setCellValue(v.getPrecio().doubleValue());
-            r.createCell(4).setCellValue(v.getStock());
+            r.createCell(3).setCellValue(v.getPlataforma());
+            r.createCell(4).setCellValue(v.getValoracion().doubleValue());
+            r.createCell(5).setCellValue(v.getPrecio().doubleValue());
+            r.createCell(6).setCellValue(v.getStock());
         }
-        ajustar(hoja, 5);
+        ajustar(hoja, 7);
     }
 
     private void hojaPedidos(Sheet hoja, CellStyle estilo) throws SQLException {
