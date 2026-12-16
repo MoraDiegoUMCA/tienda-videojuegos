@@ -25,6 +25,7 @@ public class ArchivosControlador extends ControladorBase {
         TIPOS.put("png", "image/png");
         TIPOS.put("jpg", "image/jpeg");
         TIPOS.put("jpeg", "image/jpeg");
+        TIPOS.put("webp", "image/webp");
         TIPOS.put("svg", "image/svg+xml");
         TIPOS.put("ico", "image/x-icon");
     }

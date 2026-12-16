@@ -15,6 +15,7 @@ import tienda.controlador.ReporteControlador;
 import tienda.controlador.VideojuegoControlador;
 import tienda.db.Conexion;
 import tienda.servicio.AuthServicio;
+import tienda.servicio.ImagenesLocales;
 
 /**
  * Punto de entrada: lee la configuración, comprueba la conexión a MySQL,
@@ -32,7 +33,9 @@ public class Main {
 
         int puerto = Configuracion.entero("servidor.puerto", 8080);
         File web = new File("web");
-        File uploads = new File("uploads");
+        // Carpeta de imágenes: por defecto "uploads"; se puede cambiar en config.properties
+        File uploads = new File(Configuracion.texto("imagenes.carpeta", "uploads"));
+        ImagenesLocales.configurar(uploads);
         uploads.mkdirs();
 
         HttpServer servidor = HttpServer.create(new InetSocketAddress("localhost", puerto), 0);
